@@ -234,6 +234,10 @@ jobs:
         with:
           # Upload firmware
           path: './firmware-download'
+      # TEMPORARY: Workaround for actions/deploy-pages#451.
+      # Remove once actions/deploy-pages#455 is released and adopted.
+      - name: Wait for Pages Artifact
+        run: sleep 20
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
